@@ -543,6 +543,10 @@ export const service: readonly ServiceBlock[] = [
     id: "pc",
     heading: "PC Member",
     entries: [
+      {
+        label: "SANER 2027 — Agentic AI4SE Track",
+        href: "https://conf.researchr.org/track/saner-2027/saner-2027-agentic-ai4se-track",
+      },
       { label: "PROMISE 2020 — Replication Challenge Track" },
     ],
   },
