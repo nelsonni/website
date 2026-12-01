@@ -47,7 +47,7 @@ export function SynecticPage() {
   return (
     <CompanionLayout title="Synectic IDE">
       {/* Hero */}
-      <div className="flex items-start gap-6 mb-12">
+      <div className="flex flex-col sm:flex-row items-start gap-4 sm:gap-6 mb-12">
         <img
           src="/assets/synectic_icon.png"
           alt="Synectic IDE icon"

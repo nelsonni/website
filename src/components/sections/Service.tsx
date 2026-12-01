@@ -77,7 +77,7 @@ export function Service() {
         <h3 className="font-mono text-xs tracking-[0.06em] uppercase text-ink-muted font-medium mb-2.5">
           Mentor
         </h3>
-        <div className="grid grid-cols-2 gap-x-6 gap-y-1.5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1.5">
           {mentors.map((mentor) => (
             <MentorEntry key={mentor.name} mentor={mentor} />
           ))}

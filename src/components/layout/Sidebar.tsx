@@ -13,7 +13,7 @@ function Avatar() {
   const [loaded, setLoaded] = useState(false);
 
   return (
-    <div className="relative w-28 h-28 shrink-0">
+    <div className="relative w-20 h-20 md:w-28 md:h-28 shrink-0">
       {/* Dashed ring */}
       <span
         className="absolute -inset-1.5 rounded-full border border-dashed border-rule pointer-events-none"
@@ -41,21 +41,30 @@ function Avatar() {
 
 export function Sidebar() {
   return (
-    <aside className="sticky top-0 h-screen flex flex-col gap-6 py-16 overflow-y-auto">
-      <Avatar />
+    // Phones: a header block above the content, separated by a rule.
+    // md+: a sticky, full-height column (only pinned when the window is tall
+    // enough, so short landscape screens scroll it with the page).
+    <aside className="flex flex-col gap-6 pt-10 pb-8 md:py-16 border-b border-rule md:border-b-0 md:[@media(min-height:600px)]:sticky md:[@media(min-height:600px)]:top-0 md:[@media(min-height:600px)]:h-screen md:[@media(min-height:600px)]:overflow-y-auto">
+      {/* Avatar + identity: side by side on phones, stacked in the sidebar */}
+      <div className="flex items-center gap-5 md:flex-col md:items-start md:gap-6">
+        <Avatar />
 
-      {/* Identity */}
-      <div className="flex flex-col gap-1.5">
-        <h1 className="font-serif text-xl font-semibold leading-tight tracking-tight">
-          Nicholas Nelson
-        </h1>
-        <p className="font-mono text-2xs text-accent tracking-[0.06em] uppercase">
-          PhD · Software Engineering
-        </p>
+        {/* Identity */}
+        <div className="flex flex-col gap-1.5 min-w-0">
+          <h1 className="font-serif text-xl font-semibold leading-tight tracking-tight">
+            Nicholas Nelson
+          </h1>
+          <p className="font-mono text-2xs text-accent tracking-[0.06em] uppercase">
+            PhD · Software Engineering
+          </p>
+        </div>
       </div>
 
-      {/* Contact links */}
-      <ul className="flex flex-col gap-1.5" aria-label="Contact links">
+      {/* Contact links: two columns on wider phones, one list in the sidebar */}
+      <ul
+        className="grid grid-cols-1 min-[440px]:grid-cols-2 gap-x-6 gap-y-1.5 md:flex md:flex-col"
+        aria-label="Contact links"
+      >
         {contacts.map(({ id, label, href, Icon, external }) => (
           <li key={id} className="flex items-center gap-2 min-w-0">
             <Icon
@@ -76,7 +85,7 @@ export function Sidebar() {
       </ul>
 
       {/* CV / Résumé */}
-      <div className="flex gap-2">
+      <div className="flex flex-wrap gap-2">
         {(
           [
             { label: "CV", href: "/docs/cv.pdf" },
@@ -97,7 +106,7 @@ export function Sidebar() {
 
       {/* Section nav */}
       <nav aria-label="Page sections">
-        <ul className="flex flex-col gap-0.5 border-l border-rule pl-3.5">
+        <ul className="flex flex-wrap gap-x-5 gap-y-1 md:flex-col md:gap-0.5 md:border-l md:border-rule md:pl-3.5">
           {navLinks.map(({ href, label }) => (
             <li key={href}>
               <a

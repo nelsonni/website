@@ -11,10 +11,10 @@ export function CompanionLayout({ title, children }: CompanionLayoutProps) {
     <div className="min-h-screen bg-paper">
       {/* Top bar */}
       <header className="border-b border-rule bg-paper-subtle">
-        <div className="max-w-4xl mx-auto px-8 py-4 flex items-center gap-5">
+        <div className="max-w-4xl mx-auto px-5 sm:px-8 py-4 flex items-center gap-3 sm:gap-5 min-w-0">
           <Link
             to="/"
-            className="inline-flex items-center gap-2 font-mono text-2xs text-ink-faint uppercase tracking-[0.08em] hover:text-accent transition-colors duration-150"
+            className="inline-flex items-center gap-2 shrink-0 font-mono text-2xs text-ink-faint uppercase tracking-[0.08em] hover:text-accent transition-colors duration-150"
           >
             <FaArrowLeft className="w-3 h-3" aria-hidden />
             Nicholas Nelson
@@ -29,10 +29,10 @@ export function CompanionLayout({ title, children }: CompanionLayoutProps) {
       </header>
 
       {/* Page body */}
-      <main className="max-w-4xl mx-auto px-8 py-14 pb-24">{children}</main>
+      <main className="max-w-4xl mx-auto px-5 sm:px-8 py-10 sm:py-14 pb-24">{children}</main>
 
       {/* Footer */}
-      <footer className="border-t border-rule max-w-4xl mx-auto px-8 pb-10 pt-6 font-mono text-2xs text-ink-faint tracking-[0.04em]">
+      <footer className="border-t border-rule max-w-4xl mx-auto px-5 sm:px-8 pb-10 pt-6 font-mono text-2xs text-ink-faint tracking-[0.04em]">
         <Link to="/" className="hover:text-accent transition-colors duration-150">
           Nicholas Nelson
         </Link>{" "}
