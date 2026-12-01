@@ -28,9 +28,9 @@ function PublicationRow({ pub }: { pub: Publication }) {
   const { year, month, title, href, authors, venue, links, awards } = pub;
 
   return (
-    <div className="grid grid-cols-[7rem_1fr] gap-x-5 py-5 border-b border-paper-subtle last:border-b-0">
+    <div className="grid grid-cols-1 sm:grid-cols-[7rem_1fr] gap-x-5 gap-y-1 py-5 border-b border-paper-subtle last:border-b-0">
       {/* Date column */}
-      <div className="font-mono text-xs text-ink-faint text-right pt-0.5 leading-snug">
+      <div className="flex items-baseline gap-2 sm:block font-mono text-xs text-ink-faint sm:text-right pt-0.5 leading-snug">
         <span className="block text-[0.82rem] font-medium text-ink-muted">
           {year}
         </span>

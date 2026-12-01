@@ -47,6 +47,13 @@
     scroll-behavior: smooth;
   }
 
+  /* On phones the sticky top bar would cover a section's heading after a jump. */
+  @media (width < 48rem) {
+    section[id] {
+      scroll-margin-top: 4.5rem;
+    }
+  }
+
   body {
     @apply bg-paper text-ink font-sans;
   }

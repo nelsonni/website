@@ -1,13 +1,6 @@
 import { useState } from "react";
 import { contacts } from "@/data/profile";
-
-const navLinks = [
-  { href: "#about", label: "About" },
-  { href: "#experience", label: "Experience" },
-  { href: "#publications", label: "Publications" },
-  { href: "#teaching", label: "Teaching" },
-  { href: "#service", label: "Service" },
-] as const;
+import { documentLinks, scrollToSection, sectionLinks } from "./navigation";
 
 function Avatar() {
   const [loaded, setLoaded] = useState(false);
@@ -41,7 +34,9 @@ function Avatar() {
 
 export function Sidebar() {
   return (
-    <aside className="sticky top-0 h-screen flex flex-col gap-6 py-16 overflow-y-auto">
+    // Desktop and tablet only (phones use MobileNav). Pinned to the window only
+    // when it is tall enough, so short landscape screens scroll it with the page.
+    <aside className="flex flex-col gap-6 py-16 [@media(min-height:600px)]:sticky [@media(min-height:600px)]:top-0 [@media(min-height:600px)]:h-screen [@media(min-height:600px)]:overflow-y-auto">
       <Avatar />
 
       {/* Identity */}
@@ -77,12 +72,7 @@ export function Sidebar() {
 
       {/* CV / Résumé */}
       <div className="flex gap-2">
-        {(
-          [
-            { label: "CV", href: "/docs/cv.pdf" },
-            { label: "Résumé", href: "/docs/resume.pdf" },
-          ] as const
-        ).map(({ label, href }) => (
+        {documentLinks.map(({ label, href }) => (
           <a
             key={label}
             href={href}
@@ -98,18 +88,13 @@ export function Sidebar() {
       {/* Section nav */}
       <nav aria-label="Page sections">
         <ul className="flex flex-col gap-0.5 border-l border-rule pl-3.5">
-          {navLinks.map(({ href, label }) => (
-            <li key={href}>
+          {sectionLinks.map(({ id, label }) => (
+            <li key={id}>
               <a
-                href={href}
+                href={`#${id}`}
                 onClick={(e) => {
-                  // The app uses HashRouter, so letting the browser follow
-                  // "#about" would navigate to the (nonexistent) route
-                  // "/about" and blank the page. Scroll to the section instead.
                   e.preventDefault();
-                  document
-                    .getElementById(href.slice(1))
-                    ?.scrollIntoView({ behavior: "smooth" });
+                  scrollToSection(id);
                 }}
                 className="block font-mono text-xs tracking-[0.05em] uppercase text-ink-faint py-0.5 hover:text-accent transition-colors duration-150"
               >
